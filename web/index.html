@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultron</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-heading"><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Ultron</a><button class="icon" id="new" type="button" aria-label="New conversation" title="New conversation">+</button></div>
+  <label><span class="hidden">Model</span><select id="model"><option value="auto">Auto model</option></select></label>
+  <label><span class="hidden">Search chats</span><input id="search" type="search" placeholder="Search chats…"></label>
+  <nav id="history" aria-label="Conversation history"></nav>
+  <div class="nav-current"><span class="chat-icon" aria-hidden="true"></span>Chat</div>
+</aside>
+<main>
+  <button class="icon panel-toggle" id="system-toggle" type="button" aria-label="Toggle system panel" aria-expanded="true" aria-controls="system"><span class="panel-icon" aria-hidden="true"></span></button>
+  <section id="conversation" aria-label="Conversation" aria-live="polite">
+    <div id="welcome"><span class="welcome-mark" aria-hidden="true"><span class="mark"></span></span><h1 id="greeting">Welcome to Ultron</h1><p>Ask anything or attach a file to get started.</p></div>
+  </section>
+  <form id="composer">
+    <div id="attachments" aria-live="polite"></div>
+    <div class="composer-row">
+      <input id="files" type="file" hidden multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.docx,.txt,.md,.csv,.json,.log">
+      <button class="icon" type="button" id="attach" aria-label="Attach files" title="Attach files"><span class="clip-icon" aria-hidden="true"></span></button>
+      <label class="hidden" for="prompt">Message Ultron</label>
+      <textarea id="prompt" rows="1" placeholder="Message Ultron…"></textarea>
+      <button class="icon send-button" id="send" type="submit" aria-label="Send message" title="Send message"><span class="send-icon" aria-hidden="true"></span></button>
+    </div>
+    <span id="status" role="status"></span>
+    <p class="keyboard-hint">Enter to send · Shift+Enter for a new line</p>
+  </form>
+</main>
+<aside id="system" class="system-panel" aria-label="System">
+  <div class="system-heading"><h2>System</h2><button class="icon" id="system-close" type="button" aria-label="Close system panel" title="Close system panel">×</button></div>
+  <section><h3>Session</h3><div class="metrics"><div class="metric"><span>Requests</span><strong id="request-count">0</strong></div><div class="metric"><span>Models</span><strong id="model-count">—</strong></div></div></section>
+  <section><h3>Inference</h3><div class="metric engine"><span id="connection" role="status">Connecting to Ollama</span><strong id="active-model">Awaiting a message</strong></div></section>
+</aside>
+</body>
+</html>
